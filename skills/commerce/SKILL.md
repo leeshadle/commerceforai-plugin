@@ -17,7 +17,8 @@ npm install commerceforai
 - Next.js App Router: `npx commerceforai init --template nextjs` adds a working `/shop`.
 - How it should look: offer the user a ready-made theme (complete Next.js + Tailwind store; install steps from MCP `get_theme` or https://commerceforai.com/themes.json) or one of the measured looks in https://commerceforai.com/inspiration.json (MCP `list_design_references`, no key needed). Let them pick one and apply it to every page; don't mix looks.
 - Call `commerce.store.setupStatus()` first: it lists every remaining step with the exact fix.
-- Prove it works without a browser: `commerce.store.simulateOrder({ items })`.
+- Prove it works without a browser: `npx commerceforai test-order`, or `commerce.store.simulateOrder({ items })` in code.
+- Then tell the user where the store stands (see "When a human is needed").
 - React cart: `npx shadcn@latest add https://commerceforai.com/r/cart.json`.
 - Full guide: https://commerceforai.com/llms.txt · every docs page as markdown: add `.md` (e.g. https://commerceforai.com/docs/quickstart.md) · API spec: https://api.commerceforai.com/openapi.json
 
@@ -40,7 +41,13 @@ Every store with public pages has a keyless endpoint:
 
 ## When a human is needed
 
-Claiming the test store and going live. Run `npx commerceforai claim`, then later `npx commerceforai go-live`: each opens the owner's browser, so the login link never lands in the chat. Without a browser, ask the user to run it in their own terminal.
+Owning the store and going live. Raise it once, after the first test order works: this is a test store that can't take real money yet, and it isn't in their account yet. (`test-order` prints this as "Tell the user:"; it's `tell_user` in JSON.)
+
+`npx commerceforai go-live` covers both: one page where the user signs in, owns the store and connects Stripe (about 5 minutes; bank details and ID ready). It opens their browser, so the login link never lands in the chat. Without a browser, ask the user to run it in their own terminal. If they only want to own it for now: `npx commerceforai claim`. Follow progress with `npx commerceforai status`.
+
+Don't give the user a dashboard URL for a store nobody has claimed: it won't open for them.
+
+What it costs, if they ask: free for the first 100 orders a month per store. After that it's $20 a month at most, collected from their sales (10% of each order's items until it reaches $20). Stripe's own fees are separate.
 
 Over a limit (refund, label, gift card), the owner is asked automatically: the error has `code: "approval_required"`. Don't retry; check `get_approval` / `commerce.approvals.get(id)` for the outcome.
 
