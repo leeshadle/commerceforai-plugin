@@ -47,7 +47,7 @@ Owning the store and going live. Raise it once, after the first test order works
 
 Don't give the user a dashboard URL for a store nobody has claimed: it won't open for them.
 
-What it costs, if they ask: free for the first 100 orders a month per store. After that it's $20 a month at most, collected from their sales (10% of each order's items until it reaches $20). Stripe's own fees are separate.
+What it costs, if they ask: free for the store's first 10 sales. After that it's a flat $20 a month per store, with no percentage of sales. Stripe's own fees are separate.
 
 Over a limit (refund, label, gift card), the owner is asked automatically: the error has `code: "approval_required"`. Don't retry; check `get_approval` / `commerce.approvals.get(id)` for the outcome.
 
